@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Top-Down Shooter (multi-file)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <div class="game-wrap">
+      <canvas id="gameCanvas" aria-label="game canvas"></canvas>
+      <div class="hud" id="hud">HP: <span id="hp">100</span> • Score: <span id="score">0</span> • $: <span id="money">0</span></div>
+
+      <div id="center" class="center">
+        <div class="card" id="centerCard">
+          <h1>Top-Down Shooter</h1>
+          <p class="muted">WASD — движение • Мышь — прицел • ЛКМ / Кнопка — стрелять • P — магазин • R — перезапуск</p>
+          <div class="center-controls">
+            <button class="btn" id="startBtn">Начать</button>
+            <button class="btn" id="loadBtn">Загрузить</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- mobile controls -->
+      <div id="mobileControls" class="mobile-controls" aria-hidden="true">
+        <div id="joypad" class="joypad" aria-hidden="true"></div>
+        <button id="fireBtn" class="btn fire" aria-hidden="true">Fire</button>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <h2>Инфо / Магазин</h2>
+      <div class="stat">HP <span id="statHP">100</span></div>
+      <div class="stat">Score <span id="statScore">0</span></div>
+      <div class="stat">Money <span id="statMoney">0</span></div>
+      <div class="bar"><i id="hpBar" style="width:100%"></i></div>
+      <div class="upgrades"><b>Апгрейды:</b> <div id="upgradeList">— нет —</div></div>
+
+      <div style="margin-top:10px"><button id="openShop" class="btn">Открыть магазин (P)</button></div>
+      <div id="shopPanel" class="shop" style="display:none"></div>
+
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button id="saveBtn" class="btn">Сохранить</button>
+        <button id="resetBtn" class="btn">Сброс</button>
+      </div>
+    </aside>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
